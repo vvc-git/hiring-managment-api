@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.recruit_ease.hiring_managment.modules.candidate.CandidateEntity;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/candidates")
 public class CandidateController {
@@ -19,8 +21,7 @@ public class CandidateController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Object> createCandidate(@RequestBody CandidateEntity candidate) {
+    public ResponseEntity<Object> createCandidate(@Valid @RequestBody CandidateEntity candidate) {
         return ResponseEntity.ok(candidate);
-
     }
 }

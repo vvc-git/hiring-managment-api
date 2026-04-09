@@ -7,13 +7,13 @@ import lombok.Data;
 @Data
 public class CandidateEntity {
 
-    @NotBlank
+    @NotBlank(message = "Name cannot be blank")
     private String name;
 
-    @Email
+    @Email(message = "Invalid email format")
     private String email;
 
-    @NotBlank
+    @NotBlank(message = "Password cannot be blank")
     private String password;
 
     private String description;
