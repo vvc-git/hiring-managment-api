@@ -1,6 +1,5 @@
 package com.recruit_ease.hiring_managment.modules.candidate;
 
-import java.sql.Date;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
