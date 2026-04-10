@@ -14,7 +14,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
-@Entity
+@Entity(name ="candidates")
 public class CandidateEntity {
 
     @Id
