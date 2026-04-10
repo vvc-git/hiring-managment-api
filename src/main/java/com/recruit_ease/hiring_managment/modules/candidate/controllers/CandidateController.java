@@ -32,6 +32,7 @@ public class CandidateController {
             var result = this.createCandidateUseCase.execute(candidate);
             return ResponseEntity.ok().body(result);
         } catch (UserFoundException e) {
+            
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
