@@ -26,6 +26,9 @@ public class CompanyEntity {
     @NotBlank(message = "Email cannot be blank")
     private String email;
 
+    @NotBlank(message = "Password cannot be blank")
+    private String password;
+
     private String description;
     private String website;
 
