@@ -15,7 +15,7 @@ public class CreateCompanyUseCase {
 
     public CompanyEntity execute(CompanyEntity company) {
         this.companyRespository
-            .findByEmailOrEmail(company.getName(), company.getEmail())
+            .findByNameOrEmail(company.getName(), company.getEmail())
             .ifPresent((user) -> {
                 throw new UserFoundException();
             });
