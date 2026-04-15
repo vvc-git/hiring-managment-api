@@ -20,7 +20,7 @@ public class CreateCandidateUseCase {
 
     public CandidateEntity execute(CandidateEntity candidate) {
         this.candidateRespository
-            .findByEmailOrEmail(candidate.getName(), candidate.getEmail())
+            .findByNameOrEmail(candidate.getName(), candidate.getEmail())
             .ifPresent((user) -> {
                 throw new UserFoundException();
             });
