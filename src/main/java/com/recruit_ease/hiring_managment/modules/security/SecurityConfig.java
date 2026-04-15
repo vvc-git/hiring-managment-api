@@ -31,6 +31,7 @@ public class SecurityConfig {
 
     @Bean
     PasswordEncoder passwordEncoder() {
+        // For enconder, we will use this implementation of password encoder.
         return new BCryptPasswordEncoder();
     }
 
