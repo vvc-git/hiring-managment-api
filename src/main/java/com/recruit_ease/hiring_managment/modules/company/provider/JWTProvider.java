@@ -1,7 +1,5 @@
 package com.recruit_ease.hiring_managment.modules.company.provider;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.auth0.jwt.JWT;
@@ -13,8 +11,6 @@ import org.springframework.beans.factory.annotation.Value;
 @Service
 public class JWTProvider {
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
 
     @Value("${security.token.secret}")
     private String secretKey;

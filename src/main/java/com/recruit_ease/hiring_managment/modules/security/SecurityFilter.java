@@ -25,24 +25,26 @@ public class SecurityFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
-            
-            SecurityContextHolder.getContext().setAuthentication(null);
-            String header = request.getHeader("Authorization");
 
-            if (header != null) {
-                var subject = jwtProvider.validateToken(header);
-                if (subject.isEmpty()) {
-                    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                    return;
-                }
-                request.setAttribute("company_id", subject);
-                UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(subject, null, Collections.emptyList());
-                SecurityContextHolder.getContext().setAuthentication(auth);
+        SecurityContextHolder.getContext().setAuthentication(null);
+        String header = request.getHeader("Authorization");
+
+        if (header != null) {
+            var subject = jwtProvider.validateToken(header);
+            if (subject.isEmpty()) {
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                return;
             }
+            System.out.println("Authenticated subject test: " + subject);
+            request.setAttribute("company_id", subject);
+            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(subject, null,
+                    Collections.emptyList());
+            SecurityContextHolder.getContext().setAuthentication(auth);
+        }
 
-            // Allow the request to proceed to the next layer
-            filterChain.doFilter(request, response);
-        
+        // Allow the request to proceed to the next layer
+        filterChain.doFilter(request, response);
+
     }
-    
+
 }
