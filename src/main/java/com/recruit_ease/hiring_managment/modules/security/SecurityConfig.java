@@ -14,7 +14,7 @@ import org.springframework.security.web.authentication.www.BasicAuthenticationFi
 public class SecurityConfig {
 
     @Autowired
-    private SecurityFilter securityFilter;
+    private SecurityCompanyFilter securityCompanyFilter;
 
     @Autowired
     private SecurityCandidateFilter securityCandidateFilter;
@@ -29,7 +29,7 @@ public class SecurityConfig {
                             .requestMatchers("/auth/candidates/**").permitAll();
                     auth.anyRequest().authenticated();
                 })
-                .addFilterBefore(this.securityFilter, BasicAuthenticationFilter.class)
+                .addFilterBefore(this.securityCompanyFilter, BasicAuthenticationFilter.class)
                 .addFilterBefore(this.securityCandidateFilter, BasicAuthenticationFilter.class);
         return http.build();
     }
