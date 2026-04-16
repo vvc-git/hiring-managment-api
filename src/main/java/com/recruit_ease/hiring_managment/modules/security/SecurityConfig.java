@@ -16,6 +16,9 @@ public class SecurityConfig {
     @Autowired
     private SecurityFilter securityFilter;
 
+    @Autowired
+    private SecurityCandidateFilter securityCandidateFilter;
+
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable())
@@ -26,7 +29,8 @@ public class SecurityConfig {
                             .requestMatchers("/auth/candidates/**").permitAll();
                     auth.anyRequest().authenticated();
                 })
-                .addFilterBefore(this.securityFilter, BasicAuthenticationFilter.class);
+                .addFilterBefore(this.securityFilter, BasicAuthenticationFilter.class)
+                .addFilterBefore(this.securityCandidateFilter, BasicAuthenticationFilter.class);
         return http.build();
     }
 

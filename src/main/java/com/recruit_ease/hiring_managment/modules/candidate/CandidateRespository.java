@@ -11,4 +11,5 @@ public interface CandidateRespository extends JpaRepository<CandidateEntity, UUI
     // In this case, it will generate a query that will find a candidate by email or name
     public Optional<CandidateEntity> findByNameOrEmail(String name, String email);
     public Optional<CandidateEntity> findByName(String name);
+    public Optional<CandidateEntity> findById(UUID id); 
 }

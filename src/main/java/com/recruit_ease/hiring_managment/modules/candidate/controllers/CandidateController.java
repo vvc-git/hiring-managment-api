@@ -21,6 +21,7 @@ public class CandidateController {
     @Autowired
     CreateCandidateUseCase createCandidateUseCase;
 
+
     @GetMapping
     public ResponseEntity<Object> getCandidates() {
         return ResponseEntity.ok("Hello world");

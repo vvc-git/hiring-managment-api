@@ -29,17 +29,19 @@ public class SecurityFilter extends OncePerRequestFilter {
         SecurityContextHolder.getContext().setAuthentication(null);
         String header = request.getHeader("Authorization");
 
-        if (header != null) {
-            var subject = jwtProvider.validateToken(header);
-            if (subject.isEmpty()) {
-                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                return;
+        if (request.getRequestURI().startsWith("/auth/companies")) {
+            if (header != null) {
+                var subject = jwtProvider.validateToken(header);
+                if (subject.isEmpty()) {
+                    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                    return;
+                }
+                System.out.println("Authenticated subject test: " + subject);
+                request.setAttribute("candidate_id", subject);
+                UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(subject, null,
+                        Collections.emptyList());
+                SecurityContextHolder.getContext().setAuthentication(auth);
             }
-            System.out.println("Authenticated subject test: " + subject);
-            request.setAttribute("company_id", subject);
-            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(subject, null,
-                    Collections.emptyList());
-            SecurityContextHolder.getContext().setAuthentication(auth);
         }
 
         // Allow the request to proceed to the next layer
