@@ -37,7 +37,7 @@ public class SecurityCompanyFilter extends OncePerRequestFilter {
                     return;
                 }
                 System.out.println("Authenticated subject test: " + subject);
-                request.setAttribute("candidate_id", subject);
+                request.setAttribute("company_id", subject);
                 UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(subject, null,
                         Collections.emptyList());
                 SecurityContextHolder.getContext().setAuthentication(auth);

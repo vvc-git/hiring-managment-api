@@ -39,6 +39,7 @@ public class AuthCompanyUseCase {
         String token = JWT.create()
                 .withIssuer("recruit_ease")
                 .withSubject(company.getId().toString())
+                .withClaim("roles", "COMPANY")
                 .sign(com.auth0.jwt.algorithms.Algorithm.HMAC256(this.secretKey));
         return token;
     }
