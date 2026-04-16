@@ -47,7 +47,7 @@ public class AuthCandidateUseCase {
                 .withIssuer("recruit_ease")
                 .withSubject(company.getId().toString())
                 .withExpiresAt(expiresIn)
-                .withClaim("roles", Arrays.asList("candidate"))
+                .withClaim("roles", Arrays.asList("CANDIDATE"))
                 .sign(Algorithm.HMAC256(this.secretKey));
 
         return AuthCandidateResponseDTO.builder()

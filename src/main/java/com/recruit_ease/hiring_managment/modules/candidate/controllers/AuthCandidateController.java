@@ -5,6 +5,7 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -41,6 +42,7 @@ public class AuthCandidateController {
     }
 
     @GetMapping("/profile")
+    @PreAuthorize("hasRole('CANDIDATE')") // Ensure that only users with the CANDIDATE role can access this endpoint
     public ResponseEntity<Object> getProfile(HttpServletRequest request) {
         var candidateId = request.getAttribute("candidate_id");
         System.out.println("Candidate ID from request attribute: " + candidateId);

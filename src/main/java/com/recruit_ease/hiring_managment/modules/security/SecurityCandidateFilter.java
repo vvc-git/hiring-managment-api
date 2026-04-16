@@ -1,10 +1,9 @@
 package com.recruit_ease.hiring_managment.modules.security;
 
 import java.io.IOException;
-import java.util.Collections;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -25,10 +24,11 @@ public class SecurityCandidateFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
 
-        SecurityContextHolder.getContext().setAuthentication(null);
+        // SecurityContextHolder.getContext().setAuthentication(null);
         String header = request.getHeader("Authorization");
 
-        // We need to do this check because in SecurityConfig the filter is applied to all endpoints, but we only want to validate the token for candidate endpoints
+        // We need to do this check because in SecurityConfig the filter is applied to
+        // all endpoints, but we only want to validate the token for candidate endpoints
         if (request.getRequestURI().startsWith("/auth/candidates")) {
             if (header != null) {
                 var decodedJWT = jwtProvider.validateToken(header);
@@ -36,10 +36,15 @@ public class SecurityCandidateFilter extends OncePerRequestFilter {
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                     return;
                 }
+                var roles = decodedJWT.getClaim("roles").asList(Object.class);
+                var grants = roles.stream()
+                        .map(role -> new SimpleGrantedAuthority("ROLE_" + role.toString().toUpperCase()))
+                        .toList();
+
                 request.setAttribute("candidate_id", decodedJWT.getSubject());
                 UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
                         decodedJWT.getSubject(), null,
-                        Collections.emptyList());
+                        grants);
                 SecurityContextHolder.getContext().setAuthentication(auth);
             }
         }

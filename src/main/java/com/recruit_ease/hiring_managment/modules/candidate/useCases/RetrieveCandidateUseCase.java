@@ -18,7 +18,7 @@ public class RetrieveCandidateUseCase {
     CandidateRespository candidateRespository;
 
     public ProfileCandidateResponseDTO execute(UUID candidateId) throws AuthenticationException {
-        var candidate = this.candidateRespository
+         var candidate = this.candidateRespository
                 .findById(candidateId)
                 .orElseThrow(() -> new UsernameNotFoundException("username/password not found"));
         
