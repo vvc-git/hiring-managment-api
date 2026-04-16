@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,13 +18,14 @@ import com.recruit_ease.hiring_managment.modules.company.entities.JobEntity;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/jobs")
+@RequestMapping("auth/companies/jobs")
 public class JobController {
 
     @Autowired
     JobRepository jobRepository;
 
     @PostMapping("/create")
+    @PreAuthorize("hasRole('COMPANY')")
     public ResponseEntity<Object> createJob(@Valid @RequestBody CreateJobDTO createJobDTO, HttpServletRequest request) {
         var companyId = request.getAttribute("company_id");
         System.out.println("Company ID from request attribute: " + companyId);

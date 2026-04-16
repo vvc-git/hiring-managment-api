@@ -31,14 +31,15 @@ public class SecurityCompanyFilter extends OncePerRequestFilter {
 
         if (request.getRequestURI().startsWith("/auth/companies")) {
             if (header != null) {
-                var subject = jwtProvider.validateToken(header);
-                if (subject.isEmpty()) {
+                var decodedJWT = jwtProvider.validateToken(header);
+                if (decodedJWT == null) {
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                     return;
                 }
-                System.out.println("Authenticated subject test: " + subject);
-                request.setAttribute("company_id", subject);
-                UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(subject, null,
+                System.out.println("Authenticated subject test: " + decodedJWT.getSubject());
+                request.setAttribute("company_id", decodedJWT.getSubject());
+                UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
+                        decodedJWT.getSubject(), null,
                         Collections.emptyList());
                 SecurityContextHolder.getContext().setAuthentication(auth);
             }
