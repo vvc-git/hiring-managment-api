@@ -13,4 +13,5 @@ public class AuthCandidateResponseDTO {
     
     // using underline here is a convention for access token
     private String access_token;
+    private Long expires_in;
 }

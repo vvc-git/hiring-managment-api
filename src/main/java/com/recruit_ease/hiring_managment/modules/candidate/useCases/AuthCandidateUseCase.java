@@ -33,7 +33,7 @@ public class AuthCandidateUseCase {
 
     public AuthCandidateResponseDTO execute(AuthCandidateRequestDTO authCandidateRequestDTO) throws AuthenticationException {
         var company = this.candidateRespository
-                .findByName(authCandidateRequestDTO.username())
+                .findByName(authCandidateRequestDTO.name())
                 .orElseThrow(() -> new UsernameNotFoundException("username/password not found"));
 
         // generate token and return
@@ -42,15 +42,17 @@ public class AuthCandidateUseCase {
             throw new AuthenticationException();
         }
 
+        var expiresIn = Instant.now().plus(Duration.ofMinutes(10));
         String token = JWT.create()
                 .withIssuer("recruit_ease")
                 .withSubject(company.getId().toString())
-                .withExpiresAt(Instant.now().plus(Duration.ofHours(2)))
+                .withExpiresAt(expiresIn)
                 .withClaim("roles", Arrays.asList("candidate"))
                 .sign(Algorithm.HMAC256(this.secretKey));
 
         return AuthCandidateResponseDTO.builder()
             .access_token(token)
+            .expires_in(expiresIn.toEpochMilli())
             .build();
     }
     
