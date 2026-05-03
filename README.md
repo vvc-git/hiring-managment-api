@@ -3,7 +3,7 @@
   <img src="https://github.com/user-attachments/assets/9705bdff-b786-4a16-bd2c-498ea325cc12" alt="Spring_Boot svg" width="30"/>
 </h1>
 
-Spring Boot API for a hiring workflow with two actor types: candidates and companies. The application uses PostgreSQL, Spring Security, JPA, validation, and JWT-based auth filters.
+Spring Boot API for a hiring workflow with two actor types: **candidates** and **companies**. The application uses PostgreSQL, Spring Security, JPA, validation, and JWT-based auth filters.
 
 ## Tech Stack
 
